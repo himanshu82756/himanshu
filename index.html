@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Online Video Player</title>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+text-align:center;
+margin:0;
+padding:0;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+input{
+width:70%;
+padding:12px;
+border-radius:5px;
+border:none;
+font-size:16px;
+}
+
+button{
+padding:10px 16px;
+background:#22c55e;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+margin:5px;
+}
+
+video{
+width:100%;
+margin-top:20px;
+background:black;
+border-radius:10px;
+}
+
+.controls{
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Free Instant Video Player</h1>
+
+<input id="videoURL" placeholder="Paste direct video link">
+
+<button onclick="playVideo()">Play</button>
+
+<video id="player" controls></video>
+
+<div class="controls">
+<button onclick="back10()">⏪ 10s</button>
+<button onclick="forward10()">⏩ 10s</button>
+</div>
+
+</div>
+
+<script>
+
+let player=document.getElementById("player")
+
+function playVideo(){
+let url=document.getElementById("videoURL").value
+player.src=url
+player.load()
+}
+
+function back10(){
+player.currentTime -= 10
+}
+
+function forward10(){
+player.currentTime += 10
+}
+
+/* keyboard control */
+document.addEventListener("keydown",function(e){
+
+if(e.key==="ArrowRight"){
+player.currentTime += 10
+}
+
+if(e.key==="ArrowLeft"){
+player.currentTime -= 10
+}
+
+})
+
+/* double click skip */
+
+player.addEventListener("dblclick",function(e){
+
+let rect = player.getBoundingClientRect()
+let clickX = e.clientX - rect.left
+
+if(clickX < rect.width/2){
+player.currentTime -= 10
+}else{
+player.currentTime += 10
+}
+
+})
+
+</script>
+
+</body>
+</html>
